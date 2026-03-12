@@ -2,7 +2,7 @@
     <div class="container">
 
         <a class="navbar-brand" href="/dashboard">
-            RW 12
+            RW 02
         </a>
 
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">

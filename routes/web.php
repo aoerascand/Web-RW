@@ -2,7 +2,13 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\ProfileeController;
+use App\Http\Controllers\Admin\RwManagerController;
+use App\Http\Controllers\Admin\RtManagerController;
+use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\StatisticController;
+use App\Http\Controllers\Admin\FloodAlertController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -19,7 +25,13 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::prefix('admin')->name('admin.')->group(function () {
+    Route::resource('profiles', ProfileeController::class);
+    Route::resource('rw-managers', RwManagerController::class);
+    Route::resource('rt-managers', RtManagerController::class);
+    Route::resource('services', ServiceController::class);
     Route::resource('posts', PostController::class);
+    Route::resource('statistics', StatisticController::class);
+    Route::resource('flood-alerts', FloodAlertController::class);
 });
 
 require __DIR__.'/auth.php';

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\RtManager;
 
 class RtManagerController extends Controller
 {
@@ -12,7 +13,8 @@ class RtManagerController extends Controller
      */
     public function index()
     {
-        //
+        $rt_managers = RtManager::latest()->paginate(10);
+        return view('admin.rt-managers.index', compact('rt_managers'));
     }
 
     /**
@@ -20,7 +22,7 @@ class RtManagerController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.rt-managers.create');
     }
 
     /**
@@ -28,7 +30,13 @@ class RtManagerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'rt_number' => 'required|string',
+            'name' => 'required|string',
+            'photo' => 'nullable|image',
+        ]);
+        RtManager::create($request->all());
+        return redirect()->route('admin.rt-managers.index');
     }
 
     /**
@@ -44,7 +52,8 @@ class RtManagerController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $rt_manager = RtManager::findOrFail($id);
+        return view('admin.rt-managers.edit', compact('rt_manager'));
     }
 
     /**
@@ -52,7 +61,14 @@ class RtManagerController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $request->validate([
+            'rt_number' => 'required|string',
+            'name' => 'required|string',
+            'photo' => 'nullable|image',
+        ]);
+        $rt_manager = RtManager::findOrFail($id);
+        $rt_manager->update($request->all());
+        return redirect()->route('admin.rt-managers.index');
     }
 
     /**
@@ -60,6 +76,8 @@ class RtManagerController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $rt_manager = RtManager::findOrFail($id);
+        $rt_manager->delete();
+        return redirect()->route('admin.rt-managers.index');
     }
 }

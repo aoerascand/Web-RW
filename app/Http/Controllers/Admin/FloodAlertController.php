@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\FloodAlert;
 
 class FloodAlertController extends Controller
 {
@@ -12,7 +13,8 @@ class FloodAlertController extends Controller
      */
     public function index()
     {
-        //
+        $flood_alerts = FloodAlert::latest()->paginate(10);
+        return view('admin.flood-alerts.index', compact('flood_alerts'));
     }
 
     /**
@@ -20,7 +22,7 @@ class FloodAlertController extends Controller
      */
     public function create()
     {
-        //
+        return view('admin.flood-alerts.create');
     }
 
     /**
@@ -28,7 +30,12 @@ class FloodAlertController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'status' => 'required|string',
+            'description' => 'required|string',
+        ]);
+        FloodAlert::create($request->all());
+        return redirect()->route('admin.flood-alerts.index');
     }
 
     /**
@@ -44,15 +51,21 @@ class FloodAlertController extends Controller
      */
     public function edit(string $id)
     {
-        //
+        $flood_alert = FloodAlert::findOrFail($id);
+        return view('admin.flood-alerts.edit', compact('flood_alert'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, FloodAlert $flood_alert)
     {
-        //
+        $request->validate([
+            'status' => 'required|string',
+            'description' => 'required|string',
+        ]);
+        $flood_alert->update($request->all());
+        return redirect()->route('admin.flood-alerts.index');
     }
 
     /**
@@ -60,6 +73,8 @@ class FloodAlertController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $flood_alert = FloodAlert::findOrFail($id);
+        $flood_alert->delete();
+        return redirect()->route('admin.flood-alerts.index');
     }
 }

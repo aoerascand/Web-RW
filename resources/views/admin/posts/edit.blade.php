@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('content')
 
@@ -26,6 +26,16 @@
         {{ $post->content }}
         </textarea>
 
+    </div>
+
+    <div>
+        <label>Gambar</label>
+
+        <input type="file" name="image" class="form-control">
+
+        @if($post->image)
+            <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" width="100" class="mt-2">
+        @endif
     </div>
 
     <button class="btn btn-success">Update</button>

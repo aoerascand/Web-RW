@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('content')
 
@@ -15,6 +15,7 @@
         <tr>
             <th>No</th>
             <th>Judul</th>
+            <th>Gambar</th>
             <th>Aksi</th>
         </tr>
 
@@ -25,6 +26,12 @@
             <td>{{ $loop->iteration }}</td>
 
             <td>{{ $post->title }}</td>
+
+            <td>
+                @if($post->image)
+                    <img src="{{ asset('storage/' . $post->image) }}" alt="{{ $post->title }}" width="100">
+                @endif
+            </td>
 
             <td>
 

@@ -1,4 +1,4 @@
-@extends('layouts.admin')
+@extends('layouts.app')
 
 @section('content')
 
@@ -22,6 +22,11 @@
 
         <textarea name="content" class="form-control"></textarea>
 
+    </div>
+    <div>
+        <label>Gambar</label>
+
+        <input type="file" name="image" class="form-control">
     </div>
 
     <button class="btn btn-success">Simpan</button>
